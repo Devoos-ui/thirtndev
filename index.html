@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="thirtn Dev — Android apps available on Google Play." />
+  <meta name="theme-color" content="#0b1020" />
+  <title>thirtn Dev | Android Apps</title>
+
+  <style>
+    :root{
+      --bg:#070b14;
+      --bg2:#0b1020;
+      --card:#111827cc;
+      --text:#f8fafc;
+      --muted:#94a3b8;
+      --line:rgba(255,255,255,.08);
+      --accent:#67e8f9;
+      --accent2:#8b5cf6;
+      --shadow:0 20px 60px rgba(0,0,0,.35);
+      --radius:24px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+
+    body{
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(103,232,249,.12), transparent 32%),
+        radial-gradient(circle at 88% 14%, rgba(139,92,246,.15), transparent 30%),
+        linear-gradient(180deg,var(--bg),var(--bg2) 52%,#070b14);
+      color:var(--text);
+      line-height:1.6;
+      min-height:100vh;
+    }
+
+    a{color:inherit;text-decoration:none}
+
+    .container{
+      width:min(1140px,calc(100% - 36px));
+      margin:auto;
+    }
+
+    .nav{
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter:blur(18px);
+      background:rgba(7,11,20,.72);
+      border-bottom:1px solid var(--line);
+    }
+
+    .nav-inner{
+      min-height:72px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:800;
+      font-size:1.08rem;
+      letter-spacing:-.02em;
+    }
+
+    .brand-mark{
+      width:40px;
+      height:40px;
+      border-radius:13px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      color:#07111b;
+      font-weight:900;
+      box-shadow:0 10px 30px rgba(103,232,249,.18);
+    }
+
+    .links{
+      display:flex;
+      gap:24px;
+      color:#cbd5e1;
+      font-size:.95rem;
+    }
+
+    .links a:hover{color:white}
+
+    .hero{
+      padding:110px 0 76px;
+      text-align:center;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 13px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      color:#dbeafe;
+      background:rgba(255,255,255,.035);
+      font-size:.86rem;
+      margin-bottom:26px;
+    }
+
+    .dot{
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:var(--accent);
+      box-shadow:0 0 16px var(--accent);
+    }
+
+    h1{
+      font-size:clamp(3rem,8vw,6.8rem);
+      line-height:.94;
+      letter-spacing:-.065em;
+      max-width:900px;
+      margin:0 auto 28px;
+    }
+
+    .gradient-text{
+      background:linear-gradient(90deg,#fff,#c4f4fb 45%,#c4b5fd);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+
+    .hero p{
+      max-width:720px;
+      margin:0 auto 34px;
+      color:var(--muted);
+      font-size:clamp(1rem,2vw,1.18rem);
+    }
+
+    .actions{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:12px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      min-height:50px;
+      padding:0 20px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      font-weight:700;
+      transition:.25s ease;
+    }
+
+    .btn-primary{
+      color:#07111b;
+      border:none;
+      background:linear-gradient(135deg,#cffafe,#c4b5fd);
+      box-shadow:0 12px 35px rgba(103,232,249,.15);
+    }
+
+    .btn-secondary{
+      background:rgba(255,255,255,.04);
+    }
+
+    .btn:hover{transform:translateY(-2px)}
+
+    section{padding:76px 0}
+
+    .section-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:end;
+      gap:30px;
+      margin-bottom:32px;
+    }
+
+    .section-head h2{
+      font-size:clamp(2rem,4vw,3.2rem);
+      letter-spacing:-.045em;
+    }
+
+    .section-head p{
+      color:var(--muted);
+      max-width:520px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:18px;
+    }
+
+    .app-card{
+      position:relative;
+      overflow:hidden;
+      border:1px solid var(--line);
+      background:linear-gradient(145deg,rgba(17,24,39,.92),rgba(15,23,42,.72));
+      border-radius:var(--radius);
+      padding:26px;
+      box-shadow:var(--shadow);
+      transition:.25s ease;
+    }
+
+    .app-card:hover{
+      transform:translateY(-5px);
+      border-color:rgba(255,255,255,.16);
+    }
+
+    .app-top{
+      display:flex;
+      align-items:flex-start;
+      gap:18px;
+      margin-bottom:26px;
+    }
+
+    .app-icon{
+      width:78px;
+      height:78px;
+      flex:0 0 78px;
+      border-radius:22px;
+      display:grid;
+      place-items:center;
+      font-size:2rem;
+      font-weight:800;
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+    }
+
+    .dua{
+      background:linear-gradient(145deg,#163c35,#75e2bc);
+    }
+
+    .player{
+      background:linear-gradient(145deg,#18233b,#7c3aed);
+    }
+
+    .app-card h3{
+      font-size:1.25rem;
+      line-height:1.25;
+      margin:3px 0 7px;
+      letter-spacing:-.025em;
+    }
+
+    .meta{
+      color:var(--muted);
+      font-size:.9rem;
+    }
+
+    .app-card p{
+      color:#b6c2d2;
+      margin-bottom:24px;
+      min-height:76px;
+    }
+
+    .store-link{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      color:#e0faff;
+      font-weight:750;
+    }
+
+    .store-link span{transition:.2s ease}
+    .store-link:hover span{transform:translateX(4px)}
+
+    .about-card{
+      border:1px solid var(--line);
+      border-radius:32px;
+      padding:clamp(26px,5vw,52px);
+      background:
+        linear-gradient(135deg,rgba(103,232,249,.07),rgba(139,92,246,.07)),
+        rgba(15,23,42,.65);
+      box-shadow:var(--shadow);
+    }
+
+    .about-grid{
+      display:grid;
+      grid-template-columns:1.25fr .75fr;
+      gap:46px;
+      align-items:center;
+    }
+
+    .about-card h2{
+      font-size:clamp(2rem,4vw,3.4rem);
+      letter-spacing:-.045em;
+      margin-bottom:18px;
+    }
+
+    .about-card p{
+      color:#b6c2d2;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+    }
+
+    .stat{
+      padding:20px;
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:rgba(255,255,255,.035);
+    }
+
+    .stat strong{
+      display:block;
+      font-size:1.65rem;
+      letter-spacing:-.04em;
+    }
+
+    .stat span{
+      color:var(--muted);
+      font-size:.9rem;
+    }
+
+    .contact{
+      text-align:center;
+      padding-bottom:100px;
+    }
+
+    .contact-box{
+      border-top:1px solid var(--line);
+      padding-top:72px;
+    }
+
+    .contact h2{
+      font-size:clamp(2rem,4vw,3rem);
+      letter-spacing:-.04em;
+      margin-bottom:14px;
+    }
+
+    .contact p{
+      color:var(--muted);
+      margin-bottom:26px;
+    }
+
+    footer{
+      border-top:1px solid var(--line);
+      color:#738196;
+      padding:24px 0 32px;
+      font-size:.9rem;
+    }
+
+    .footer-inner{
+      display:flex;
+      justify-content:space-between;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    @media (max-width:820px){
+      .links{display:none}
+      .hero{padding-top:80px}
+      .grid{grid-template-columns:1fr}
+      .about-grid{grid-template-columns:1fr}
+      .section-head{align-items:flex-start;flex-direction:column}
+    }
+
+    @media (max-width:520px){
+      .container{width:min(100% - 24px,1140px)}
+      .hero{padding:64px 0 52px}
+      section{padding:56px 0}
+      .app-card{padding:20px}
+      .app-icon{
+        width:66px;
+        height:66px;
+        flex-basis:66px;
+        border-radius:18px;
+      }
+      .stats{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#home" aria-label="thirtn Dev home">
+        <span class="brand-mark">TD</span>
+        <span>thirtn Dev</span>
+      </a>
+
+      <nav class="links" aria-label="Main navigation">
+        <a href="#apps">Apps</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="dot"></span>
+          Android Developer on Google Play
+        </div>
+
+        <h1>
+          <span class="gradient-text">Simple Android apps for everyday use.</span>
+        </h1>
+
+        <p>
+          Welcome to the official website of thirtn Dev.
+          Discover our Android applications and visit our Google Play developer page.
+        </p>
+
+        <div class="actions">
+          <a class="btn btn-primary"
+             href="https://play.google.com/store/apps/developer?id=thirtn+Dev"
+             target="_blank"
+             rel="noopener">
+            View on Google Play ↗
+          </a>
+
+          <a class="btn btn-secondary" href="#apps">
+            Explore Apps
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="apps">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Our apps</div>
+            <h2>Available on Google Play</h2>
+          </div>
+
+          <p>
+            Android applications currently published under the thirtn Dev developer account.
+          </p>
+        </div>
+
+        <div class="grid">
+          <article class="app-card">
+            <div class="app-top">
+              <div class="app-icon dua">☾</div>
+              <div>
+                <h3>دعاء استفتاح الصلاة</h3>
+                <div class="meta">Books & Reference · Android</div>
+              </div>
+            </div>
+
+            <p>
+              تطبيق خاص بدعاء استفتاح الصلاة، مصمم ليكون بسيطاً وسهل الاستخدام
+              مع إمكانية الوصول إلى المحتوى بسهولة.
+            </p>
+
+            <a class="store-link"
+               href="https://play.google.com/store/apps/details?id=com.douaaiftitah.appiftitiaah"
+               target="_blank"
+               rel="noopener">
+              Open on Google Play <span>→</span>
+            </a>
+          </article>
+
+          <article class="app-card">
+            <div class="app-top">
+              <div class="app-icon player">▶</div>
+              <div>
+                <h3>YC PLAYER</h3>
+                <div class="meta">Video Players & Editors · Android</div>
+              </div>
+            </div>
+
+            <p>
+              YC PLAYER lets users open video links, save and edit their links,
+              and use playback options such as aspect ratio and screen rotation.
+            </p>
+
+            <a class="store-link"
+               href="https://play.google.com/store/apps/details?id=com.yc.player"
+               target="_blank"
+               rel="noopener">
+              Open on Google Play <span>→</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="about-card">
+          <div class="about-grid">
+            <div>
+              <div class="eyebrow">About thirtn Dev</div>
+              <h2>Focused on accessible Android experiences.</h2>
+
+              <p>
+                thirtn Dev publishes Android applications across utility,
+                video, and reference categories, with a focus on straightforward
+                mobile experiences.
+              </p>
+            </div>
+
+            <div class="stats">
+              <div class="stat">
+                <strong>2</strong>
+                <span>Apps currently listed</span>
+              </div>
+
+              <div class="stat">
+                <strong>Android</strong>
+                <span>Primary platform</span>
+              </div>
+
+              <div class="stat">
+                <strong>Google Play</strong>
+                <span>Official distribution</span>
+              </div>
+
+              <div class="stat">
+                <strong>thirtn Dev</strong>
+                <span>Developer name</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-box">
+        <h2>Need help with one of our apps?</h2>
+
+        <p>
+          For app-specific support, use the support information shown on each application's Google Play page.
+        </p>
+
+        <div class="actions">
+          <a class="btn btn-primary"
+             href="https://play.google.com/store/apps/developer?id=thirtn+Dev"
+             target="_blank"
+             rel="noopener">
+            Visit Developer Page ↗
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> thirtn Dev. All rights reserved.</span>
+      <span>Android apps available on Google Play.</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
